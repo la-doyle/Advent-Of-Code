@@ -7,8 +7,8 @@ def getInputPath(i: int):
     path = dir / f"input{i}.txt"
     return path
 
-def readIntArray(i: int):
-    with open(getInputPath(i)) as f:
+def readIntArray(path: Path):
+    with open(path) as f:
         content = []
         for value in f:
             content.append(int(value))

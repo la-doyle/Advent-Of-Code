@@ -11,8 +11,8 @@ num_ids = 3
 #         ids.append(int(id))
 
 # ids = np.array(ids)
-
-ids = io.readIntArray(1)
+path = io.getInputPath(1)
+ids = io.readIntArray(path)
 
 uniqueIds, uniqueCounts = np.unique(ids, return_counts=True)    # Count unique ids and number of occurrence
 sortedIndices = np.argsort(uniqueCounts)                        # Get sorted indices based on occurrences
