@@ -1,15 +1,18 @@
 import numpy as np
 
-filepath = "2026/day-01/input2.txt"
+import utils.fileIO as io
 
 num_ids = 3
 
-with open(filepath) as f:
-    ids = []
-    for id in f:
-        ids.append(int(id))
+# filepath = "2026/day-01/input2.txt"
+# with open(filepath) as f:
+#     ids = []
+#     for id in f:
+#         ids.append(int(id))
 
-ids = np.array(ids)
+# ids = np.array(ids)
+
+ids = io.readIntArray(1)
 
 uniqueIds, uniqueCounts = np.unique(ids, return_counts=True)    # Count unique ids and number of occurrence
 sortedIndices = np.argsort(uniqueCounts)                        # Get sorted indices based on occurrences
@@ -27,8 +30,6 @@ for n in range(num_ids):
 
 print(f"Min. Output: {min_output}")
 print(f"Max. Output: {max_output}")
-
-
 
 
         
