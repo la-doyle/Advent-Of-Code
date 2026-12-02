@@ -3,8 +3,9 @@ from pathlib import Path
 import numpy as np
 
 def getInputPath(i: int):
-    dir = Path(sys.argv[0]).resolve().parent
-    path = dir / f"input{i}.txt"
+    script = Path(sys.argv[0]).resolve()
+    print(script)
+    path = script.parent / "inputs" / script.stem / f"input{i}.txt"
     return path
 
 def readIntArray(path: Path):
